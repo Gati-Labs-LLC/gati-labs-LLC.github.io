@@ -31,7 +31,7 @@
 <section>
   <div class="wrap">
     <div class="apps three" style="margin-top:0">
-<article class="app">
+<article class="app qf reveal">
   <img src="assets/quiet-fitness.png" alt="Quiet Fitness app icon" width="76" height="76">
   <h3>Quiet Fitness</h3>
   <p class="tag">The coach that knows when to push, and when to ease off.</p>
@@ -46,7 +46,7 @@
   <p>Made for busy humans.</p>
   <div class="more"><a class="btn ink" href="https://quietfitnessapp.com">Visit Quiet Fitness</a><span class="note">Coming soon to the App Store.</span></div>
 </article>
-<article class="app">
+<article class="app ruck reveal">
   <img src="assets/rucktoise.png" alt="Rucktoise app icon" width="76" height="76">
   <h3>Rucktoise</h3>
   <p class="tag">Ruck like a tortoise. Slow, steady and strong.</p>
@@ -60,7 +60,7 @@
   </ul>
   <div class="more"><a class="btn ink" href="https://rucktoise.com">Visit rucktoise.com</a><span class="note">Coming soon to the App Store. Requires iPhone and Apple Watch.</span></div>
 </article>
-<article class="app">
+<article class="app glad reveal">
   <img src="assets/gladmile.png" alt="Gladmile app icon" width="76" height="76">
   <h3>Gladmile</h3>
   <p class="tag">Today’s run, set by last night.</p>
@@ -103,5 +103,8 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('motion');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el);});})();
+</script>
 </body>
 </html>

@@ -26,27 +26,33 @@
     <h1>Coaching that starts with <em>last night.</em></h1>
     <p class="lede">Gati Labs makes calm, private coaching apps for iPhone and Apple Watch. Each morning, they read how you slept and recovered, then suggest one move for today.</p>
     <div class="buttons"><a class="btn gold" href="apps.html">Meet the apps</a><a class="btn line" href="about.html">About us</a></div>
+    <div class="showcase" role="img" aria-label="Quiet Fitness, Gladmile and Rucktoise on iPhone, with Gladmile on Apple Watch">
+      <div class="device side left"><div class="phone"><img src="assets/screens/qf-today.jpg" alt="" width="260" height="565"></div></div>
+      <div class="device mid"><div class="phone"><img src="assets/screens/gladmile-run.jpg" alt="" width="260" height="562"></div></div>
+      <div class="device side right"><div class="phone"><img src="assets/screens/rucktoise-today.jpg" alt="" width="260" height="565"></div></div>
+      <div class="watch"><div class="case"><div class="face"><img src="assets/screens/gladmile-watch.png" alt="" width="190" height="236"></div></div></div>
+    </div>
   </div>
 </section>
 <section>
   <div class="wrap">
     <div class="center stack"><h2>Our apps</h2></div>
     <div class="apps three">
-<article class="app">
+<article class="app qf reveal">
   <img src="assets/quiet-fitness.png" alt="Quiet Fitness app icon" width="76" height="76">
   <h3>Quiet Fitness</h3>
   <p class="tag">The coach that knows when to push, and when to ease off.</p>
   <p>Strength at home or in the gym, plus walking, running, cycling, swimming and Flow. Owl plans today’s sets and reps, remembers your weights, and eases the plan after a short night.</p>
   <div class="more"><a class="btn ink" href="https://quietfitnessapp.com">Visit Quiet Fitness</a><span class="note">Coming soon to the App Store.</span></div>
 </article>
-<article class="app">
+<article class="app ruck reveal">
   <img src="assets/rucktoise.png" alt="Rucktoise app icon" width="76" height="76">
   <h3>Rucktoise</h3>
   <p class="tag">Ruck like a tortoise. Slow, steady and strong.</p>
   <p>A coach for walking with a little weight, in a backpack or a weighted vest. Rucktoise suggests how much to carry today, how long to walk, and when to go lighter.</p>
   <div class="more"><a class="btn ink" href="https://rucktoise.com">Visit rucktoise.com</a><span class="note">Coming soon to the App Store. Requires iPhone and Apple Watch.</span></div>
 </article>
-<article class="app">
+<article class="app glad reveal">
   <img src="assets/gladmile.png" alt="Gladmile app icon" width="76" height="76">
   <h3>Gladmile</h3>
   <p class="tag">Today’s run, set by last night.</p>
@@ -59,7 +65,7 @@
 <section class="principles">
   <div class="wrap">
     <div class="center"><h2>What our apps share</h2></div>
-    <div class="grid">
+    <div class="grid reveal">
       <div><h3>Your night sets the day.</h3><p>They read sleep, heart rate variability and resting heart rate from Apple Health, and compare them with your own usual.</p></div>
       <div><h3>One clear suggestion.</h3><p>A simple status, and one plan for today. On a harder morning, the plan gets lighter, and the app says why.</p></div>
       <div><h3>You decide.</h3><p>Swap or skip anything. The plan builds slowly, and when in doubt it takes the easier path. Report pain, and the plan never gets harder.</p></div>
@@ -69,11 +75,11 @@
   </div>
 </section>
 <section class="closing center">
-  <div class="wrap stack">
+  <div class="wrap stack reveal">
     <hr class="rule">
     <h2>Steady wins.</h2>
     <p class="lede">We build for the long run: plans that bend around a busy week, so you keep showing up.</p>
-    <div class="buttons"><a class="btn ink" href="apps.html">See the apps</a></div>
+    <div class="buttons"><a class="btn gold" href="apps.html">See the apps</a></div>
   </div>
 </section>
 </main>
@@ -102,5 +108,8 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('motion');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el);});})();
+</script>
 </body>
 </html>
