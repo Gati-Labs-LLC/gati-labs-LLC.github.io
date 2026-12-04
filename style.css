@@ -140,4 +140,58 @@ footer a:hover { color: var(--gold-soft); }
 footer .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(242,237,226,.12); font-size: .8rem; line-height: 1.6; }
 footer .legal p + p { margin-top: 6px; }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+/* Energy: hero light, app showcase, app colours, gentle motion */
+.hero::before { animation: drift 22s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate3d(-6%, 0, 0) scale(1); } to { transform: translate3d(6%, 4%, 0) scale(1.08); } }
+
+.showcase { position: relative; display: flex; justify-content: center; align-items: flex-start; margin: clamp(56px, 8vw, 88px) auto 0; max-width: 820px; height: clamp(330px, 52vw, 560px); }
+.showcase::before { content: ""; position: absolute; left: 50%; top: 18%; width: 70%; height: 70%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(201,169,107,.30), transparent 72%); filter: blur(10px); pointer-events: none; }
+.device { position: relative; width: clamp(140px, 23vw, 252px); flex: none; }
+.device.mid { z-index: 2; }
+.device.side { margin-top: clamp(28px, 5vw, 56px); }
+.device.left { margin-right: clamp(-44px, -4vw, -20px); transform: rotate(-7deg); }
+.device.right { margin-left: clamp(-44px, -4vw, -20px); transform: rotate(7deg); }
+.phone { padding: clamp(5px, .8vw, 9px); border-radius: clamp(26px, 4.4vw, 46px); background: linear-gradient(145deg, #4A4A4D, #232325 45%, #141415); box-shadow: inset 0 0 0 1.5px #5C5C60, 0 50px 90px -30px rgba(0,0,0,.85), 0 0 70px -24px rgba(201,169,107,.35); }
+.phone img { width: 100%; height: auto; border-radius: clamp(21px, 3.6vw, 38px); }
+.device.side .phone img { filter: brightness(.86); }
+.showcase .watch { position: absolute; z-index: 3; left: calc(50% + clamp(56px, 10vw, 110px)); bottom: clamp(0px, 2vw, 18px); width: clamp(78px, 12vw, 128px); }
+.watch .case { padding: clamp(4px, .6vw, 7px); border-radius: clamp(22px, 3.6vw, 38px); background: linear-gradient(145deg, #4A4A4D, #232325 45%, #141415); box-shadow: inset 0 0 0 1.5px #5C5C60, 0 28px 60px rgba(0,0,0,.65); }
+.watch .face { border-radius: clamp(18px, 3vw, 32px); background: #000; padding: clamp(4px, .6vw, 8px); overflow: hidden; }
+.watch img { width: 100%; height: auto; border-radius: clamp(12px, 2vw, 22px); }
+
+/* Entrance: phones rise in, the Watch floats */
+.device, .showcase .watch { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+.device.mid { animation-delay: .15s; }
+.device.left { animation-delay: .3s; --r: -7deg; }
+.device.right { animation-delay: .4s; --r: 7deg; }
+.showcase .watch { animation: rise 1s .6s cubic-bezier(.2,.7,.2,1) both, float 7s 1.6s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px) rotate(var(--r, 0deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Each app keeps its own colour */
+.app.qf { --accent: #7F9BE6; }
+.app.ruck { --accent: #E8873A; }
+.app.glad { --accent: #E9B949; }
+.app::before { background: var(--accent, var(--gold)); width: 64px; transition: width .4s; }
+.app img { box-shadow: 0 1px 2px rgba(20,27,46,.08), 0 14px 30px -14px rgba(20,27,46,.45), 0 10px 40px -8px color-mix(in srgb, var(--accent, transparent) 55%, transparent); }
+.app { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s; }
+.app:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent, var(--gold)) 45%, transparent); box-shadow: 0 30px 60px -36px rgba(20,27,46,.45); }
+.app:hover::before { width: 120px; }
+
+/* Sections ease in as you scroll (only when motion is on) */
+.motion .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.motion .reveal.in { opacity: 1; transform: none; }
+.motion .apps .reveal:nth-child(2) { transition-delay: .12s; }
+.motion .apps .reveal:nth-child(3) { transition-delay: .24s; }
+.motion .app.reveal.in:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+/* A dark, cinematic close */
+.closing { position: relative; background: var(--night); color: var(--on-night); overflow: hidden; }
+.closing::before { content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 600px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(201,169,107,.18), transparent 70%); pointer-events: none; }
+.closing::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,169,107,.55), transparent); }
+.closing .wrap { position: relative; }
+.closing h2 { color: var(--gold-soft); }
+.closing .lede { color: var(--on-night-muted); }
+.closing + footer { border-top: 1px solid rgba(242,237,226,.08); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } .app:hover { transform: none; } }
